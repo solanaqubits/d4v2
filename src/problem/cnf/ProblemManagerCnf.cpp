@@ -141,6 +141,7 @@ ProblemManagerCnf::~ProblemManagerCnf() {
 ProblemManager *ProblemManagerCnf::getUnsatProblem() {
   ProblemManagerCnf *ret = new ProblemManagerCnf(this);
   ret->m_isUnsat = true;
+  if (!m_nbVar) return ret;  // There is no variable 1 for the conflicting units.
 
   std::vector<Lit> cl;
   Lit l = Lit::makeLit(1, false);

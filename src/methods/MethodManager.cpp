@@ -85,6 +85,9 @@ void MethodManager::displayInfoVariables(ProblemManager *problem,
 ProblemManager *MethodManager::runPreproc(
     const OptionPreprocManager &optionPreproc, ProblemManager *initProblem,
     std::ostream &out) {
+  // Preprocessing may rebuild the problem from its nonempty clauses.
+  if (initProblem->isUnsat()) return initProblem->getUnsatProblem();
+
   PreprocManager *preproc =
       PreprocManager::makePreprocManager(optionPreproc, out);
   assert(preproc);

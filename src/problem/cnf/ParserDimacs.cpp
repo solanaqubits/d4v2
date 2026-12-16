@@ -165,7 +165,11 @@ int ParserDimacs::parse_DIMACS_main(BufferRead &in,
                                  : Lit::makeLit(-v, true));
       } while (v);
 
-      assert(lits.size());
+      if (lits.empty()) {
+        // The empty disjunction is false. Still consume and validate the rest.
+        problemManager->isUnsat(true);
+        continue;
+      }
       std::sort(lits.begin(), lits.end());
 
       // remove redundant literal and check for tautology.
